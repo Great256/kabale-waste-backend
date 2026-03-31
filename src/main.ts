@@ -9,9 +9,12 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   app.enableCors({
-    origin: 'http://localhost:5173',
-    credentials: true,
-  });
+  origin: [
+    'http://localhost:5173',
+    'https://YOUR-FRONTEND-URL.vercel.app',
+  ],
+  credentials: true,
+});
 
   app.useStaticAssets(join(process.cwd(), 'uploads'), {
     prefix: '/uploads',
